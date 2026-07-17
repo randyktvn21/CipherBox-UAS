@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherBox | DES Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/cipherbox.css" />
+  <script src="../assets/theme.js" defer></script>
+</head>
+
+<body class="cipherbox-page algorithm-des">
+<header class="cb-topbar" data-cipherbox-shell>
+  <div class="cb-topbar__inner">
+    <a class="cb-brand" href="../" aria-label="Kembali ke beranda CipherBox">
+      <span class="cb-brand__mark">CB</span>
+      <span class="cb-brand__text"><strong>CipherBox</strong><small>Cryptography Workbench</small></span>
+    </a>
+    <nav class="cb-nav" aria-label="Navigasi algoritma"><a href="../des/" aria-current="page">DES</a><a href="../sdes/">S-DES</a><a href="../aes/">AES-128</a><a href="../saes/">S-AES</a></nav>
+    <button class="cb-theme" type="button" data-cb-theme aria-label="Ganti tema">☾</button>
+  </div>
+</header>
+
+  <header class="app-shell">
+    <aside class="side-hero">
+      <div class="logo-wrap">
+        <span class="brand-icon">CB</span>
+        <div>
+          <strong>DES CipherBox</strong>
+          <small>Interactive 64-bit DES Simulation</small>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Kriptografi</p>
+        <h1>Eksperimen DES dengan panel analisis bertahap.</h1>
+        <p>
+          Aplikasi ini memvisualisasikan proses Data Encryption Standard mulai dari input 64-bit,
+          pembangkitan subkunci, 16 putaran Feistel, lookup S-Box, hingga hasil akhir dalam
+          bentuk heksadesimal dan biner.
+        </p>
+      </div>
+
+      <div class="sample-board" aria-label="Data uji standar">
+        <div class="sample-head">
+          <span>Data Uji</span>
+          <b>DES Valid</b>
+        </div>
+        <dl>
+          <dt>Plaintext Hex</dt>
+          <dd><code>7B4D2A9F0C13E865</code></dd>
+          <dt>Key Hex</dt>
+          <dd><code>3E17A4C89B2D56F0</code></dd>
+          <dt>Ciphertext</dt>
+          <dd><code>335452AD84E0CBD9</code></dd>
+        </dl>
+      </div>
+
+      <div class="hero-actions">
+        <a class="primary-link" href="#inputSection">Mulai Proses</a>
+        <button id="selfTestBtn" class="soft-btn" type="button">Self-Test</button>
+      </div>
+      <p id="statusLine" class="status-line">Siap memproses data DES 64-bit.</p>
+    </aside>
+
+    <main class="workspace">
+      <section class="control-panel" id="inputSection">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Input Console</p>
+            <h2>Masukkan data dan kunci DES</h2>
+            <p class="muted">Pilih biner 64-bit atau heksadesimal 16 digit agar panjang data dapat divalidasi secara
+              otomatis.</p>
+          </div>
+        </div>
+
+        <div class="quick-fill">
+          <button class="chip-btn" id="fillSampleHexBtn" type="button">Isi Enkripsi Hex</button>
+          <button class="chip-btn" id="fillSampleBinBtn" type="button">Isi Enkripsi Biner</button>
+          <button class="chip-btn" id="fillDecryptHexBtn" type="button">Isi Dekripsi Hex</button>
+          <button class="chip-btn" id="fillDecryptBinBtn" type="button">Isi Dekripsi Biner</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Format Input</span>
+            <select id="inputFormat">
+              <option value="bin">Biner 64-bit</option>
+              <option value="hex">Heksadesimal 16 digit</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Mode Operasi</span>
+            <select id="mode">
+              <option value="encrypt">Enkripsi</option>
+              <option value="decrypt">Dekripsi</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="input-columns">
+          <label class="field full">
+            <span id="inputLabel">Plaintext / Ciphertext 64-bit</span>
+            <textarea id="messageInput" rows="6" spellcheck="false"
+              placeholder="Hex: 7B4D2A9F0C13E865&#10;atau biner: 0111101101001101001010101001111100001100000100111110100001100101"></textarea>
+            <small class="input-counter" id="messageCounter">0/64 bit biner</small>
+          </label>
+
+          <label class="field full">
+            <span>Kunci DES 64-bit</span>
+            <textarea id="keyInput" rows="6" spellcheck="false"
+              placeholder="Hex: 3E17A4C89B2D56F0&#10;atau biner: 0011111000010111101001001100100010011011001011010101011011110000"></textarea>
+            <small class="input-counter" id="keyCounter">0/64 bit biner</small>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="processBtn" class="primary-btn" type="button">Jalankan DES</button>
+          <button id="roundTripBtn" class="secondary-btn" type="button" disabled>Round-trip Test</button>
+          <button id="resetBtn" class="danger-btn" type="button">Reset</button>
+        </div>
+        <p id="errorBox" class="error-box" hidden></p>
+      </section>
+
+      <section class="result-grid" id="resultSection" hidden>
+        <article class="result-card">
+          <div class="section-title compact-title">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2 id="resultTitle">Ciphertext</h2>
+            </div>
+            <button id="copyOutputBtn" class="chip-btn" type="button">Salin Output</button>
+          </div>
+          <p class="detected" id="detectedInfo">-</p>
+          <div class="preview-row">
+            <div><span>Input Hex</span><code id="inputHexPreview">-</code></div>
+            <div><span>Key Hex</span><code id="keyHexPreview">-</code></div>
+          </div>
+          <div class="result-value" id="hexOutput">-</div>
+          <p class="muted">Representasi biner output ditampilkan pada grid berikut.</p>
+          <div class="bit-grid compact" id="binaryOutput"></div>
+        </article>
+
+        <article class="result-card verify-card">
+          <p class="eyebrow">Verifikasi</p>
+          <h2>Round-trip Test</h2>
+          <p class="muted">Pengujian dilakukan dengan membalik proses menggunakan kunci yang sama.</p>
+          <div id="roundTripResult" class="verify-box">Belum dijalankan.</div>
+        </article>
+      </section>
+
+      <section class="analysis-panel" id="keyScheduleSection" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Key Schedule</p>
+            <h2>Pembangkitan 16 subkunci</h2>
+            <p class="muted">Kunci diproses melalui PC-1, dibagi menjadi C0 dan D0, digeser sesuai LS, kemudian
+              dipermutasi PC-2 menjadi subkunci 48-bit.</p>
+          </div>
+          <button class="chip-btn toggle-btn" data-target="keyScheduleBody" type="button">Sembunyikan</button>
+        </div>
+        <div id="keyScheduleBody">
+          <div class="step-box accent-box">
+            <div class="step-head">
+              <h3>Output PC-1</h3>
+              <code id="pc1Hex">-</code>
+            </div>
+            <p class="muted">PC-1 menghasilkan 56-bit karena bit paritas tidak digunakan dalam proses internal DES.</p>
+            <div class="bit-grid" id="pc1Bits"></div>
+          </div>
+          <div class="two-col">
+            <div class="step-box">
+              <h3>C0</h3>
+              <div class="bit-grid compact" id="c0Bits"></div>
+            </div>
+            <div class="step-box">
+              <h3>D0</h3>
+              <div class="bit-grid compact" id="d0Bits"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="subkeyTable">
+              <thead>
+                <tr>
+                  <th>Subkunci</th>
+                  <th>LS</th>
+                  <th>Cn setelah LS</th>
+                  <th>Dn setelah LS</th>
+                  <th>Kn hasil PC-2</th>
+                  <th>Hex</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" id="processSection" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Round Analysis</p>
+            <h2>IP, 16 round Feistel, swap, dan IP invers</h2>
+            <p class="muted">Setiap round menampilkan ekspansi E, XOR subkunci, lookup S-Box, permutasi P, dan hasil L/R
+              baru.</p>
+          </div>
+          <button class="chip-btn toggle-btn" data-target="processBody" type="button">Sembunyikan</button>
+        </div>
+        <div id="processBody">
+          <div class="step-box accent-box">
+            <div class="step-head">
+              <h3>Initial Permutation (IP)</h3>
+              <code id="ipHex">-</code>
+            </div>
+            <div class="bit-grid" id="ipBits"></div>
+            <div class="two-col mt">
+              <div>
+                <h4>L0</h4>
+                <div class="bit-grid compact" id="l0Bits"></div>
+              </div>
+              <div>
+                <h4>R0</h4>
+                <div class="bit-grid compact" id="r0Bits"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="roundsContainer" class="rounds"></div>
+
+          <div class="step-box">
+            <div class="step-head">
+              <h3>Preoutput R16 + L16</h3>
+              <code id="preoutputHex">-</code>
+            </div>
+            <p class="muted">Pada tahap akhir, R16 dan L16 digabung sebelum masuk ke IP invers.</p>
+            <div class="bit-grid" id="preoutputBits"></div>
+          </div>
+          <div class="step-box">
+            <h3>Inverse Initial Permutation (IP<sup>-1</sup>)</h3>
+            <div class="bit-grid" id="finalBits"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </header>
+
+  <footer class="footer">
+    <p>DES CipherBox</p>
+  </footer>
+
+  <script src="app.js"></script>
+<div class="cb-algorithm-tag">Algoritma DES · 64-bit · 16 ronde Feistel</div>
+</body>
+
+</html>

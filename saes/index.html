@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CipherBox, simulator Simplified AES 16-bit untuk menelusuri enkripsi dan dekripsi secara langkah demi langkah." />
+  <title>CipherBox | S-AES Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/cipherbox.css" />
+  <script src="../assets/theme.js" defer></script>
+</head>
+
+<body class="cipherbox-page algorithm-saes">
+<header class="cb-topbar" data-cipherbox-shell>
+  <div class="cb-topbar__inner">
+    <a class="cb-brand" href="../" aria-label="Kembali ke beranda CipherBox">
+      <span class="cb-brand__mark">CB</span>
+      <span class="cb-brand__text"><strong>CipherBox</strong><small>Cryptography Workbench</small></span>
+    </a>
+    <nav class="cb-nav" aria-label="Navigasi algoritma"><a href="../des/">DES</a><a href="../sdes/">S-DES</a><a href="../aes/">AES-128</a><a href="../saes/" aria-current="page">S-AES</a></nav>
+    <button class="cb-theme" type="button" data-cb-theme aria-label="Ganti tema">☾</button>
+  </div>
+</header>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="CipherBox">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>
+          <strong>CipherBox</strong>
+          <small>S-AES TOOLKIT</small>
+        </span>
+      </a>
+
+      <div class="nav-meta">
+        <span class="version-tag">CB</span>
+        <button id="themeButton" class="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <span aria-hidden="true">◒</span>
+          <b>THEME</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container page-shell">
+    <section class="hero-grid" aria-label="Pengenalan CipherBox">
+      <article class="hero-copy box-card box-card--navy">
+        <span class="box-label">SIMPLIFIED AES / 16 BIT</span>
+        <h1>Pack the data.<br /><em>Unlock every step.</em></h1>
+        <p>
+          CipherBox membantu memeriksa setiap tahap enkripsi dan dekripsi S-AES, dari key expansion sampai state akhir,
+          dalam satu ruang kerja terstruktur.
+        </p>
+        <div class="hero-actions">
+          <a href="#workspace" class="jump-button">OPEN TOOLKIT <span>↓</span></a>
+          <span class="hero-note">Interactive cryptography workspace</span>
+        </div>
+      </article>
+
+      <aside class="hero-specs box-card" aria-label="Spesifikasi algoritma">
+        <div class="spec-heading">
+          <span>BOX CONTENTS</span>
+          <strong>04 MODULES</strong>
+        </div>
+        <div class="spec-grid">
+          <article><b>16</b><span>BIT BLOCK</span></article>
+          <article><b>16</b><span>BIT KEY</span></article>
+          <article><b>02</b><span>ROUNDS</span></article>
+          <article><b>2⁴</b><span>GF FIELD</span></article>
+        </div>
+        <div class="mini-lock" aria-hidden="true">
+          <span class="lock-loop"></span>
+          <span class="lock-body"><b>CB</b></span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="workspace" class="workspace-layout">
+      <aside class="tool-index box-card" aria-label="Daftar algoritma">
+        <p>TOOL INDEX</p>
+        <ol>
+          <li class="active"><span>01</span><strong>Configure</strong></li>
+          <li><span>02</span><strong>Result</strong></li>
+          <li><span>03</span><strong>Trace</strong></li>
+          <li><span>04</span><strong>Reference</strong></li>
+        </ol>
+        <div class="tool-note">
+          <span>ENGINE</span>
+          <strong>S-AES</strong>
+          <small>GF(2⁴) · x⁴+x+1</small>
+        </div>
+      </aside>
+
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">BOX 01 / INPUT</p>
+            <h2 id="input-title">Configure the cipher</h2>
+          </div>
+          <span class="section-stamp">READY</span>
+        </div>
+
+        <form id="saesForm" novalidate>
+          <fieldset class="mode-selector">
+            <legend>Mode operasi</legend>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="encrypt" checked />
+              <span class="mode-letter">E</span>
+              <span><strong>Enkripsi</strong><small>Plaintext menjadi ciphertext</small></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="decrypt" />
+              <span class="mode-letter">D</span>
+              <span><strong>Dekripsi</strong><small>Ciphertext menjadi plaintext</small></span>
+            </label>
+          </fieldset>
+
+          <div class="input-grid">
+            <div class="form-group">
+              <div class="label-row">
+                <label id="dataLabel" for="dataInput">Plaintext 16-bit</label>
+                <span id="dataCount" class="char-count">0/16 bit</span>
+              </div>
+              <div class="boxed-input">
+                <span>01</span>
+                <input id="dataInput" name="dataInput" type="text" inputmode="numeric" autocomplete="off"
+                  spellcheck="false" maxlength="23" placeholder="0100 1101 0010 1010"
+                  aria-describedby="dataHelp dataError" />
+              </div>
+              <small id="dataHelp">Masukkan tepat 16 karakter biner. Spasi antarnibble diperbolehkan.</small>
+              <p id="dataError" class="error-message" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="keyInput">Kunci 16-bit</label>
+                <span id="keyCount" class="char-count">0/16 bit</span>
+              </div>
+              <div class="boxed-input boxed-input--key">
+                <span>02</span>
+                <input id="keyInput" name="keyInput" type="text" inputmode="numeric" autocomplete="off"
+                  spellcheck="false" maxlength="23" placeholder="1001 0001 1100 0111"
+                  aria-describedby="keyHelp keyError" />
+              </div>
+              <small id="keyHelp">Kunci harus berukuran 16-bit untuk kedua mode operasi.</small>
+              <p id="keyError" class="error-message" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="example-panel" aria-labelledby="example-title">
+            <div class="example-panel__header">
+              <div>
+                <span class="example-panel__eyebrow">QUICK SAMPLE</span>
+                <strong id="example-title">CipherBox Sample CB-01</strong>
+              </div>
+              <span class="example-chip">1 VECTOR</span>
+            </div>
+
+            <div class="example-control-row">
+              <div class="single-vector-label" aria-describedby="exampleHelp">
+                <span>PLAINTEXT / KEY / CIPHERTEXT</span>
+                <strong>4D2A &nbsp;·&nbsp; 91C7 &nbsp;·&nbsp; 2C5E</strong>
+              </div>
+              <button id="fillExampleButton" class="button button--example" type="button">INSERT SAMPLE</button>
+              <button id="runExampleButton" class="button button--secondary" type="button">INSERT &amp; RUN</button>
+            </div>
+
+            <div id="examplePreview" class="example-preview" aria-live="polite"></div>
+            <small id="exampleHelp">Sampel menyesuaikan otomatis dengan mode enkripsi atau dekripsi.</small>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button--primary" type="submit"><span>PROCESS BLOCK</span><b>→</b></button>
+            <button id="resetButton" class="button button--secondary" type="reset">EMPTY BOX</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section id="resultPanel" class="card result-card hidden" aria-live="polite" aria-labelledby="result-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BOX 02 / OUTPUT</p>
+          <h2 id="result-title">Processed result</h2>
+        </div>
+        <span id="modeBadge" class="status-badge">Enkripsi</span>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box result-box--binary">
+          <span id="binaryResultLabel">Ciphertext biner</span>
+          <strong id="binaryResult" class="mono result-value"></strong>
+          <button id="copyBinaryButton" class="copy-button" type="button">COPY</button>
+        </div>
+        <div class="result-box result-box--hex">
+          <span id="hexResultLabel">Ciphertext heksadesimal</span>
+          <strong id="hexResult" class="mono result-value"></strong>
+          <button id="copyHexButton" class="copy-button" type="button">COPY</button>
+        </div>
+      </div>
+      <div class="result-summary" id="resultSummary"></div>
+    </section>
+
+    <section id="stepsPanel" class="steps-panel hidden" aria-labelledby="steps-title">
+      <div class="steps-toolbar card">
+        <div>
+          <p class="section-kicker">BOX 03 / TRACE</p>
+          <h2 id="steps-title">Inside the cipher</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button id="expandAllButton" class="button button--small button--secondary" type="button">OPEN ALL</button>
+          <button id="collapseAllButton" class="button button--small button--secondary" type="button">CLOSE ALL</button>
+        </div>
+      </div>
+      <div id="stepsContainer"></div>
+    </section>
+
+    <section class="card reference-card" aria-labelledby="reference-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BOX 04 / REFERENCE</p>
+          <h2 id="reference-title">Algorithm inventory</h2>
+        </div>
+        <span class="section-stamp section-stamp--teal">CHECKED</span>
+      </div>
+
+      <div class="reference-grid">
+        <div class="reference-block">
+          <div class="reference-title"><span>A</span>
+            <h3>S-Box / SubNibble</h3>
+          </div>
+          <div id="sboxTable" class="table-scroll"></div>
+        </div>
+        <div class="reference-block">
+          <div class="reference-title"><span>B</span>
+            <h3>Inverse S-Box</h3>
+          </div>
+          <div id="inverseSboxTable" class="table-scroll"></div>
+        </div>
+      </div>
+
+      <div class="constant-grid">
+        <article class="constant-card constant-card--orange"><span>01</span>
+          <h3>MixColumns</h3>
+          <div class="math-matrix" aria-label="Matriks MixColumns">
+            <span>1</span><span>4</span><span>4</span><span>1</span>
+          </div>
+        </article>
+        <article class="constant-card"><span>02</span>
+          <h3>InvMixColumns</h3>
+          <div class="math-matrix" aria-label="Matriks inverse MixColumns">
+            <span>9</span><span>2</span><span>2</span><span>9</span>
+          </div>
+        </article>
+        <article class="constant-card constant-card--teal"><span>03</span>
+          <h3>Round constants</h3>
+          <p class="mono">RCON1 = 1000 0000</p>
+          <p class="mono">RCON2 = 0011 0000</p>
+        </article>
+        <article class="constant-card constant-card--navy"><span>04</span>
+          <h3>Galois Field</h3>
+          <p>GF(2⁴), modulus:</p>
+          <p class="formula">m(x) = x⁴ + x + 1</p>
+          <p class="mono">10011 / 0x13</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>CipherBox</strong><span></span></div>
+      <p>S-AES LEARNING TOOLKIT</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+<div class="cb-algorithm-tag">Algoritma S-AES · 16-bit · 2 ronde</div>
+</body>
+
+</html>

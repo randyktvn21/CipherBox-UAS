@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherBox | S-DES Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/cipherbox.css" />
+  <script src="../assets/theme.js" defer></script>
+</head>
+
+<body class="cipherbox-page algorithm-sdes">
+<header class="cb-topbar" data-cipherbox-shell>
+  <div class="cb-topbar__inner">
+    <a class="cb-brand" href="../" aria-label="Kembali ke beranda CipherBox">
+      <span class="cb-brand__mark">CB</span>
+      <span class="cb-brand__text"><strong>CipherBox</strong><small>Cryptography Workbench</small></span>
+    </a>
+    <nav class="cb-nav" aria-label="Navigasi algoritma"><a href="../des/">DES</a><a href="../sdes/" aria-current="page">S-DES</a><a href="../aes/">AES-128</a><a href="../saes/">S-AES</a></nav>
+    <button class="cb-theme" type="button" data-cb-theme aria-label="Ganti tema">☾</button>
+  </div>
+</header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark">CB</div>
+      <p class="eyebrow">CipherBox Lab</p>
+      <h1>S-DES Interactive</h1>
+      <p class="sidebar-text">
+        Kalkulator visual untuk memahami proses enkripsi dan dekripsi Simplified DES
+        melalui pembangkitan kunci, round function, S-Box, dan permutasi akhir.
+      </p>
+
+      <div class="feature-stack">
+        <div class="feature-item"><span>01</span> Key Generation</div>
+        <div class="feature-item"><span>02</span> Round Function</div>
+        <div class="feature-item"><span>03</span> Bit Visualization</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="hero">
+        <div class="hero-inner">
+          <p class="badge">Kriptografi Simetris</p>
+          <h2>Simulasi Simplified DES</h2>
+          <p>
+            Masukkan data biner, pilih mode operasi, lalu lihat hasil dan uraian proses
+            perhitungan secara terstruktur dari P10 hingga IP<sup>-1</sup>.
+          </p>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="card input-card">
+          <div class="section-head">
+            <span class="section-number">A</span>
+            <div>
+              <h2>Panel Input</h2>
+              <p>Gunakan plaintext/ciphertext 8-bit dan key 10-bit dalam bentuk biner.</p>
+            </div>
+          </div>
+
+          <form id="sdesForm" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inputBits">Plaintext / Ciphertext 8-bit</label>
+                <input id="inputBits" type="text" maxlength="8" inputmode="numeric" placeholder="01100100" />
+                <small>Input wajib 8 digit dan hanya boleh berisi angka 0 atau 1.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="keyBits">Key 10-bit</label>
+                <input id="keyBits" type="text" maxlength="10" inputmode="numeric" placeholder="1110010001" />
+                <small>Key wajib 10 digit dan hanya boleh berisi angka 0 atau 1.</small>
+              </div>
+            </div>
+
+            <div class="mode-area">
+              <p>Mode Operasi</p>
+              <label class="radio-card">
+                <input type="radio" name="mode" value="encrypt" checked />
+                <span>Enkripsi</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="mode" value="decrypt" />
+                <span>Dekripsi</span>
+              </label>
+            </div>
+
+            <div id="errorBox" class="error hidden"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">SUBMIT</button>
+              <button class="btn secondary" type="button" id="resetBtn">RESET</button>
+              <button class="btn ghost" type="button" id="exampleBtn">ISI CONTOH</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="resultSection" class="card result-card hidden">
+          <div class="section-head">
+            <span class="section-number">B</span>
+            <div>
+              <h2>Output Proses</h2>
+              <p id="resultDescription">Output akhir proses S-DES.</p>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div>
+              <p class="result-label" id="resultLabel">Ciphertext</p>
+              <div id="resultBits" class="bit-output"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="solutionSection" class="card solution-card hidden">
+          <button id="toggleSolution" class="toggle" type="button">
+            Tampilkan Solusi Penyelesaian
+          </button>
+          <div id="solutionBox" class="solution hidden">
+            <div id="solutionContent"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>CipherBox S-DES Lab • Interactive Cryptography</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<div class="cb-algorithm-tag">Algoritma S-DES · 8-bit · kunci 10-bit</div>
+</body>
+
+</html>

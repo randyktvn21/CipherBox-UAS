@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="CipherBox, aplikasi web simulasi algoritma kriptografi DES, S-DES, AES-128, dan S-AES dengan visualisasi langkah demi langkah." />
+  <title>CipherBox | Cryptography Workbench</title>
+  <link rel="stylesheet" href="assets/cipherbox.css" />
+  <link rel="stylesheet" href="assets/landing.css" />
+  <script src="assets/theme.js" defer></script>
+</head>
+
+<body class="cb-home">
+  <header class="cb-topbar">
+    <div class="cb-topbar__inner">
+      <a class="cb-brand" href="./" aria-current="page"><span class="cb-brand__mark">CB</span><span
+          class="cb-brand__text"><strong>CipherBox</strong><small>Cryptography Workbench</small></span></a>
+      <nav class="cb-nav" aria-label="Navigasi algoritma"><a href="des/">DES</a><a href="sdes/">S-DES</a><a
+          href="aes/">AES-128</a><a href="saes/">S-AES</a></nav>
+      <button class="cb-theme" type="button" data-cb-theme aria-label="Ganti tema">☾</button>
+    </div>
+  </header>
+  <main class="cb-home-main">
+    <section class="cb-hero">
+      <article class="cb-panel cb-hero-copy">
+        <p class="cb-kicker">Kriptografi</p>
+        <h1>Open the <span>black box.</span></h1>
+        <p class="cb-hero-lead">CipherBox membedah proses enkripsi dan dekripsi hingga tingkat bit, nibble, byte,
+          subkunci, dan state matrix. Pilih algoritma, masukkan data, lalu verifikasi setiap transformasinya.</p>
+        <div class="cb-actions"><a class="cb-action cb-action--primary" href="#algoritma">Jelajahi algoritma</a><a
+            class="cb-action" href="#data-uji">Lihat data uji</a></div>
+      </article>
+      <aside class="cb-panel cb-terminal" aria-label="Ringkasan algoritma">
+        <div class="cb-terminal-head"><span>CIPHERBOX / TRACE.LOG</span><span
+            class="cb-terminal-lights"><i></i><i></i><i></i></span></div>
+        <div class="cb-terminal-body">
+          <div class="cb-code-line"><span>01</span><b>DES</b><code>IP → 16×Feistel → IP⁻¹</code></div>
+          <div class="cb-code-line"><span>02</span><b>S-DES</b><code>P10 → fK₁ → SW → fK₂</code></div>
+          <div class="cb-code-line"><span>03</span><b>AES-128</b><code>SubBytes · ShiftRows · MixColumns</code></div>
+          <div class="cb-code-line"><span>04</span><b>S-AES</b><code>SubNib · ShiftRows · GF(2⁴)</code></div>
+        </div>
+        <div class="cb-terminal-foot"><span>STATUS: READY</span><span>4 ALGORITMA / 1 WORKBENCH</span></div>
+      </aside>
+    </section>
+
+    <section class="cb-section" id="algoritma">
+      <div class="cb-section-head">
+        <div>
+          <p class="cb-kicker">Algorithm directory</p>
+          <h2>Empat algoritma, satu alur belajar.</h2>
+        </div>
+        <p class="cb-section-note">Setiap algoritma memiliki input, pilihan enkripsi atau dekripsi, output akhir, dan
+          rincian proses yang dapat dibuka untuk memvalidasi perhitungan manual.</p>
+      </div>
+      <div class="cb-algorithms">
+        <a class="cb-algo-card" href="des/" data-code="64">
+          <div class="cb-algo-top"><span class="cb-algo-index">ALGO / 01</span><span class="cb-algo-chip">64-bit
+              block</span></div>
+          <h3>DES</h3>
+          <p>Pembentukan 16 subkunci, initial permutation, fungsi Feistel, delapan S-Box, dan inverse initial
+            permutation.</p><span class="cb-algo-link">Buka algoritma</span>
+        </a>
+        <a class="cb-algo-card" href="sdes/" data-code="08">
+          <div class="cb-algo-top"><span class="cb-algo-index">ALGO / 02</span><span class="cb-algo-chip">10-bit
+              key</span></div>
+          <h3>S-DES</h3>
+          <p>Versi edukatif DES dengan P10, P8, K1, K2, dua round function, swap, S0, S1, dan IP inverse.</p><span
+            class="cb-algo-link">Buka algoritma</span>
+        </a>
+        <a class="cb-algo-card" href="aes/" data-code="128">
+          <div class="cb-algo-top"><span class="cb-algo-index">ALGO / 03</span><span class="cb-algo-chip">10
+              rounds</span></div>
+          <h3>AES-128</h3>
+          <p>Key expansion W[0] sampai W[43], state matrix 4×4, sembilan ronde utama, dan final round tanpa MixColumns.
+          </p><span class="cb-algo-link">Buka algoritma</span>
+        </a>
+        <a class="cb-algo-card" href="saes/" data-code="16">
+          <div class="cb-algo-top"><span class="cb-algo-index">ALGO / 04</span><span class="cb-algo-chip">GF(2⁴)</span>
+          </div>
+          <h3>S-AES</h3>
+          <p>State 2×2 nibble, K0 sampai K2, dua ronde, MixColumns pada GF(2⁴), serta proses inverse lengkap.</p><span
+            class="cb-algo-link">Buka algoritma</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cb-section" id="data-uji">
+      <div class="cb-section-head">
+        <div>
+          <p class="cb-kicker">Verified examples</p>
+          <h2>Data uji perhitungan manual.</h2>
+        </div>
+        <p class="cb-section-note">Nilai berikut mengikuti data contoh dari perhitungan manual.</p>
+      </div>
+      <div class="cb-data-grid">
+        <article class="cb-panel cb-info">
+          <h3>Spesifikasi aplikasi</h3>
+          <p>Aplikasi berjalan sepenuhnya di browser menggunakan HTML, CSS, dan JavaScript.</p>
+          <div class="cb-spec-list">
+            <div class="cb-spec"><span>Mode</span><b>ENCRYPT / DECRYPT</b></div>
+            <div class="cb-spec"><span>Visualisasi</span><b>STEP-BY-STEP</b></div>
+            <div class="cb-spec"><span>Algoritma</span><b>DES / S-DES / AES-128 / S-AES</b></div>
+          </div>
+        </article>
+        <article class="cb-panel cb-table-panel">
+          <div class="cb-table-wrap">
+            <table class="cb-test-table">
+              <thead>
+                <tr>
+                  <th>Algoritma</th>
+                  <th>Plaintext</th>
+                  <th>Kunci</th>
+                  <th>Ciphertext</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DES</td>
+                  <td>7B4D2A9F0C13E865</td>
+                  <td>3E17A4C89B2D56F0</td>
+                  <td>335452AD84E0CBD9</td>
+                </tr>
+                <tr>
+                  <td>S-DES</td>
+                  <td>01100100</td>
+                  <td>1110010001</td>
+                  <td>00010100</td>
+                </tr>
+                <tr>
+                  <td>AES-128</td>
+                  <td>00112233445566778899AABBCCDDEEFF</td>
+                  <td>000102030405060708090A0B0C0D0E0F</td>
+                  <td>69C4E0D86A7B0430D8CDB78070B4C55A</td>
+                </tr>
+                <tr>
+                  <td>S-AES</td>
+                  <td>4D2A</td>
+                  <td>91C7</td>
+                  <td>2C5E</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cb-section">
+      <div class="cb-section-head">
+        <div>
+          <p class="cb-kicker">Learning flow</p>
+          <h2>Dari input sampai validasi.</h2>
+        </div>
+      </div>
+      <div class="cb-flow">
+        <article class="cb-flow-item"><b>01</b>
+          <h3>Pilih algoritma</h3>
+          <p>Buka DES, S-DES, AES-128, atau S-AES dari direktori utama.</p>
+        </article>
+        <article class="cb-flow-item"><b>02</b>
+          <h3>Masukkan data</h3>
+          <p>Gunakan input sendiri atau muat contoh yang tersedia pada form.</p>
+        </article>
+        <article class="cb-flow-item"><b>03</b>
+          <h3>Jalankan proses</h3>
+          <p>Pilih enkripsi atau dekripsi dan periksa output akhirnya.</p>
+        </article>
+        <article class="cb-flow-item"><b>04</b>
+          <h3>Buka rincian</h3>
+          <p>Telusuri key schedule, transformasi ronde, dan operasi inverse.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="cb-footer"><span><b>CipherBox</b> · Web Simulasi Algoritma Kriptografi</span><span>DES · S-DES ·
+      AES-128 · S-AES</span></footer>
+</body>
+
+</html>
